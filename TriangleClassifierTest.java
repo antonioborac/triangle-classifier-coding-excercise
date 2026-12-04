@@ -53,15 +53,14 @@ public class TriangleClassifierTest {
             }
             return;
         }
-        throw new AssertionError("Expected rejection for sides " + a + ", " + b + ", " + c);
+        throw new AssertionError(String.format("Expected rejection for sides %s, %s, %s", a, b, c));
     }
 
     private static void assertClassification(String expected, double a, double b, double c) {
         String actual = TriangleClassifier.classify(a, b, c);
         if (!expected.equals(actual)) {
             throw new AssertionError(
-                    "Expected '" + expected + "' for sides " + a + ", " + b + ", " + c
-                            + " but got '" + actual + "'");
+                    String.format("Expected '%s' for sides %s, %s, %s but got '%s'", expected, a, b, c, actual));
         }
     }
 }
